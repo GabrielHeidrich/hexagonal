@@ -1,0 +1,8 @@
+package com.arquiteturasoftware.exemplo_arquitetura_hexagonal.infraestrutura.porta.entrada.service;
+
+import com.arquiteturasoftware.exemplo_arquitetura_hexagonal.negocio.model.PessoaBo;
+
+public interface PessoaServicePort {
+
+    PessoaBo cadastrarPessoa(PessoaBo pessoaBo);
+}
