@@ -2,7 +2,7 @@ package com.arquiteturasoftware.exemplo_arquitetura_hexagonal.portas.saida.cache
 
 public interface CachePort {
 
-    void salvar(String chave, String valor, long segundosTTL);
+    void salvar(String chave, String valor, long ttl);
 
     String buscar(String chave);
 
