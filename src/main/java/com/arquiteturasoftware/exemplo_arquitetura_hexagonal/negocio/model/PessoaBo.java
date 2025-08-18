@@ -14,12 +14,18 @@ public class PessoaBo {
 
     private String cpf;
 
+    private String situacaoCpf;
+
     public void validate() {
         if (nome == null || nome.isEmpty() || nome.length() < 3) {
             throw new IllegalArgumentException("Nome deve ter pelo menos 3 caracteres.");
         }
         if (idade < 18) {
             throw new IllegalArgumentException("Idade deve ser maior ou igual a 18 anos.");
+        }
+        if (cpf == null) {
+            throw new IllegalArgumentException("Cpf nao pode ser nulo.");
+
         }
     }
 
@@ -55,7 +61,6 @@ public class PessoaBo {
         this.genero = genero;
     }
 
-
     public String getCpf() {
         return cpf;
     }
@@ -70,5 +75,13 @@ public class PessoaBo {
 
     public void setIdade(int idade) {
         this.idade = idade;
+    }
+
+    public String getSituacaoCpf() {
+        return situacaoCpf;
+    }
+
+    public void setSituacaoCpf(String situacaoCpf) {
+        this.situacaoCpf = situacaoCpf;
     }
 }
