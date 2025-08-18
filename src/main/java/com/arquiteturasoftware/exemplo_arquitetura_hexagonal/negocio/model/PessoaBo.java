@@ -2,6 +2,8 @@ package com.arquiteturasoftware.exemplo_arquitetura_hexagonal.negocio.model;
 
 public class PessoaBo {
 
+    private int id;
+
     private String nome;
 
     private int idade;
@@ -19,6 +21,14 @@ public class PessoaBo {
         if (idade < 18) {
             throw new IllegalArgumentException("Idade deve ser maior ou igual a 18 anos.");
         }
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
     }
 
     public String getNome() {

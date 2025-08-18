@@ -2,15 +2,15 @@ package com.arquiteturasoftware.exemplo_arquitetura_hexagonal.infraestrutura.ada
 
 import com.arquiteturasoftware.exemplo_arquitetura_hexagonal.infraestrutura.adaptador.entrada.web.dto.PessoaDto;
 import com.arquiteturasoftware.exemplo_arquitetura_hexagonal.infraestrutura.adaptador.entrada.web.mappers.PessoaDtoMapper;
-import com.arquiteturasoftware.exemplo_arquitetura_hexagonal.infraestrutura.porta.entrada.service.PessoaServicePort;
-import com.arquiteturasoftware.exemplo_arquitetura_hexagonal.infraestrutura.porta.entrada.web.PessoaControllerPort;
+import com.arquiteturasoftware.exemplo_arquitetura_hexagonal.aplicacao.portas.entrada.service.PessoaServicePort;
+import com.arquiteturasoftware.exemplo_arquitetura_hexagonal.aplicacao.portas.entrada.web.PessoaControllerPort;
 import com.arquiteturasoftware.exemplo_arquitetura_hexagonal.negocio.model.PessoaBo;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("pessoa")
+@RequestMapping("/pessoa")
 public class PessoaControllerAdapter implements PessoaControllerPort {
 
     private final PessoaServicePort pessoaServicePort;

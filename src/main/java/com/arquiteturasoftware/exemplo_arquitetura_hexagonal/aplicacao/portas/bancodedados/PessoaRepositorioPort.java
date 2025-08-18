@@ -1,4 +1,4 @@
-package com.arquiteturasoftware.exemplo_arquitetura_hexagonal.infraestrutura.porta.saida;
+package com.arquiteturasoftware.exemplo_arquitetura_hexagonal.aplicacao.portas.bancodedados;
 
 import com.arquiteturasoftware.exemplo_arquitetura_hexagonal.negocio.model.PessoaBo;
 

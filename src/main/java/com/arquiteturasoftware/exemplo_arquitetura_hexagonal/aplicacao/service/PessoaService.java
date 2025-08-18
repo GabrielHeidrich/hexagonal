@@ -1,7 +1,7 @@
 package com.arquiteturasoftware.exemplo_arquitetura_hexagonal.aplicacao.service;
 
-import com.arquiteturasoftware.exemplo_arquitetura_hexagonal.infraestrutura.porta.entrada.service.PessoaServicePort;
-import com.arquiteturasoftware.exemplo_arquitetura_hexagonal.infraestrutura.porta.saida.PessoaRepositorioPort;
+import com.arquiteturasoftware.exemplo_arquitetura_hexagonal.aplicacao.portas.entrada.service.PessoaServicePort;
+import com.arquiteturasoftware.exemplo_arquitetura_hexagonal.aplicacao.portas.bancodedados.PessoaRepositorioPort;
 import com.arquiteturasoftware.exemplo_arquitetura_hexagonal.negocio.model.PessoaBo;
 import org.springframework.stereotype.Service;
 

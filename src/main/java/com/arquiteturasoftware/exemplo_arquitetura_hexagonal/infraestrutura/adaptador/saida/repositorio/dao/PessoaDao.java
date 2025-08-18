@@ -2,6 +2,8 @@ package com.arquiteturasoftware.exemplo_arquitetura_hexagonal.infraestrutura.ada
 
 public class PessoaDao {
 
+    private int id;
+
     private String nome;
 
     private int idade;
@@ -11,6 +13,14 @@ public class PessoaDao {
     private String genero;
 
     private String cpf;
+
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
 
     public String getNome() {
         return nome;

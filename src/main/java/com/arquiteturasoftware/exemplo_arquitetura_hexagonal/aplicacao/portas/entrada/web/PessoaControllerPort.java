@@ -1,4 +1,4 @@
-package com.arquiteturasoftware.exemplo_arquitetura_hexagonal.infraestrutura.porta.entrada.web;
+package com.arquiteturasoftware.exemplo_arquitetura_hexagonal.aplicacao.portas.entrada.web;
 
 import com.arquiteturasoftware.exemplo_arquitetura_hexagonal.infraestrutura.adaptador.entrada.web.dto.PessoaDto;
 

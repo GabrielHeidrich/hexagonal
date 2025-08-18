@@ -1,7 +1,8 @@
 package com.arquiteturasoftware.exemplo_arquitetura_hexagonal.infraestrutura.adaptador.saida.repositorio;
 
 import com.arquiteturasoftware.exemplo_arquitetura_hexagonal.infraestrutura.adaptador.saida.repositorio.dao.PessoaDao;
-import com.arquiteturasoftware.exemplo_arquitetura_hexagonal.infraestrutura.porta.saida.PessoaRepositorioPort;
+import com.arquiteturasoftware.exemplo_arquitetura_hexagonal.aplicacao.portas.bancodedados.PessoaRepositorioPort;
+import com.arquiteturasoftware.exemplo_arquitetura_hexagonal.aplicacao.portas.bancodedados.mapper.PessoaMapper;
 import com.arquiteturasoftware.exemplo_arquitetura_hexagonal.negocio.model.PessoaBo;
 import org.springframework.stereotype.Component;
 
@@ -12,41 +13,23 @@ import java.util.Objects;
 @Component
 public class PessoaRepositorioAdapter implements PessoaRepositorioPort {
 
-    private List<PessoaDao> pessoaDaos = new ArrayList<>();
+    private final List<PessoaDao> pessoaRepositorio = new ArrayList<>();
 
     @Override
-    public PessoaBo cadastrarPessoa(PessoaBo pessoa) {
-        final PessoaDao pessoaDao = new PessoaDao();
-        pessoaDao.setNome(pessoa.getNome());
-        pessoaDao.setAltura(pessoa.getAltura());
-        pessoaDao.setCpf(pessoa.getCpf());
-        pessoaDao.setGenero(pessoa.getGenero());
-        pessoaDao.setIdade(pessoa.getIdade());
+    public PessoaBo cadastrarPessoa(PessoaBo pessoaBo) {
+        final PessoaDao pessoaDao = PessoaMapper.toDao(pessoaBo);
 
-        this.pessoaDaos.add(pessoaDao);
+        pessoaDao.setId(pessoaRepositorio.size() + 1);
+        this.pessoaRepositorio.add(pessoaDao);
 
-        final PessoaBo pessoaCadastradaBo = new PessoaBo();
-        pessoaCadastradaBo.setNome(pessoaDao.getNome());
-        pessoaCadastradaBo.setIdade(pessoaDao.getIdade());
-        pessoaCadastradaBo.setAltura(pessoaDao.getAltura());
-        pessoaCadastradaBo.setGenero(pessoaDao.getGenero());
-        pessoaCadastradaBo.setCpf(pessoaDao.getCpf());
-
-        return pessoaCadastradaBo;
+        return PessoaMapper.toBo(pessoaDao);
     }
 
     @Override
     public PessoaBo buscarPeloNome(String nome) {
-        for (PessoaDao dao : this.pessoaDaos) {
+        for (PessoaDao dao : this.pessoaRepositorio) {
             if (Objects.equals(dao.getNome(), nome)) {
-                final PessoaBo pessoaBo = new PessoaBo();
-                pessoaBo.setNome(dao.getNome());
-                pessoaBo.setIdade(dao.getIdade());
-                pessoaBo.setAltura(dao.getAltura());
-                pessoaBo.setGenero(dao.getGenero());
-                pessoaBo.setCpf(dao.getCpf());
-
-                return pessoaBo;
+                return PessoaMapper.toBo(dao);
             }
         }
         return null;
@@ -54,16 +37,9 @@ public class PessoaRepositorioAdapter implements PessoaRepositorioPort {
 
     @Override
     public PessoaBo buscarPeloCpf(String cpf) {
-        for (PessoaDao dao : this.pessoaDaos) {
+        for (PessoaDao dao : this.pessoaRepositorio) {
             if (Objects.equals(dao.getCpf(), cpf)) {
-                final PessoaBo pessoaBo = new PessoaBo();
-                pessoaBo.setNome(dao.getNome());
-                pessoaBo.setIdade(dao.getIdade());
-                pessoaBo.setAltura(dao.getAltura());
-                pessoaBo.setGenero(dao.getGenero());
-                pessoaBo.setCpf(dao.getCpf());
-
-                return pessoaBo;
+                return PessoaMapper.toBo(dao);
             }
         }
         return null;
