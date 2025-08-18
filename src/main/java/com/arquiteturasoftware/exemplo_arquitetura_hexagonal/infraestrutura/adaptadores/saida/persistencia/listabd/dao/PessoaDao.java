@@ -8,7 +8,7 @@ public class PessoaDao {
 
     private int idade;
 
-    private int altura;
+    private float altura;
 
     private String genero;
 
@@ -40,11 +40,11 @@ public class PessoaDao {
         this.idade = idade;
     }
 
-    public int getAltura() {
+    public float getAltura() {
         return altura;
     }
 
-    public void setAltura(int altura) {
+    public void setAltura(float altura) {
         this.altura = altura;
     }
 

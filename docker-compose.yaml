@@ -1,0 +1,13 @@
+# Versão do formato do arquivo docker-compose
+version: '3.8'
+
+# Definição dos serviços (contêineres) que queremos executar
+services:
+  redis:
+    image: "redis:alpine"                 # A imagem Docker que queremos usar. 'redis:alpine' é uma versão leve do Redis.
+    container_name: hexagonal-redis       # Nome do contêiner que será criado
+
+    ports:
+      - "6379:6379"                       # Mapeamento de portas. Expõe a porta 6379 do contêiner para a porta 6379 da sua máquina local.
+                                          # Formato: <porta_na_maquina>:<porta_no_conteiner>
+    restart: always                       # Garante que o contêiner reinicie automaticamente se ele parar por algum motivo.

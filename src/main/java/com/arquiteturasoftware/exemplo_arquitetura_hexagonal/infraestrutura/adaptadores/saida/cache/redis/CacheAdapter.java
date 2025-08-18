@@ -16,10 +16,10 @@ public class CacheAdapter implements CachePort {
     }
 
     @Override
-    public void salvar(String chave, String valor, long ttlSeconds) {
+    public void salvar(String chave, String valor, long segundosTTL) {
         redisTemplate
                 .opsForValue()
-                .set(chave, valor, ttlSeconds, TimeUnit.MINUTES);
+                .set(chave, valor, segundosTTL, TimeUnit.MINUTES);
     }
 
     @Override

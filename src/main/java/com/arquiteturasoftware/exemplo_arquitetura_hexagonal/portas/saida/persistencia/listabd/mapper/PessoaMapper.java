@@ -16,7 +16,7 @@ public class PessoaMapper {
         pessoaCadastradaBo.setAltura(pessoaDao.getAltura());
         pessoaCadastradaBo.setGenero(pessoaDao.getGenero());
         pessoaCadastradaBo.setCpf(pessoaDao.getCpf());
-        pessoaCadastradaBo.setSituacaoCpf(pessoaCadastradaBo.getSituacaoCpf());
+        pessoaCadastradaBo.setSituacaoCpf(pessoaDao.getSituacaoCpf());
         return pessoaCadastradaBo;
     }
 

@@ -6,6 +6,7 @@ import com.arquiteturasoftware.exemplo_arquitetura_hexagonal.portas.entrada.serv
 import com.arquiteturasoftware.exemplo_arquitetura_hexagonal.portas.entrada.web.PessoaControllerPort;
 import com.arquiteturasoftware.exemplo_arquitetura_hexagonal.negocio.model.PessoaBo;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -21,7 +22,7 @@ public class PessoaControllerAdapter implements PessoaControllerPort {
 
     @Override
     @PostMapping
-    public PessoaDto cadastrarPessoa(PessoaDto pessoaDto) {
+    public PessoaDto cadastrarPessoa(@RequestBody PessoaDto pessoaDto) {
         final PessoaBo pessoaBo = PessoaDtoMapper.toBo(pessoaDto);
 
         PessoaBo pessoaBoCadastrada = pessoaServicePort.cadastrarPessoa(pessoaBo);

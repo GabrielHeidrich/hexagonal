@@ -11,7 +11,7 @@ public class PessoaService implements PessoaServicePort {
 
     private final PessoaRepositorioPort pessoaRepositorioPort;
 
-    private ConsultaCpfServicePort consultaCpfServicePort;
+    private final ConsultaCpfServicePort consultaCpfServicePort;
 
     public PessoaService(PessoaRepositorioPort pessoaRepositorioPort, ConsultaCpfServicePort consultaCpfServicePort) {
         this.pessoaRepositorioPort = pessoaRepositorioPort;

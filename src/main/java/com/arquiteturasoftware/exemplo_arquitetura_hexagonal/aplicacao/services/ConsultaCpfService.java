@@ -22,13 +22,13 @@ public class ConsultaCpfService implements ConsultaCpfServicePort {
 
     @Override
     public String consultarSituacaoCpf(String cpf) {
-        final String cacheKey = CHAVE_CACHE + cpf;
-        final String situacaoCpf = cachePort.buscar(cacheKey);
+        final String chave = CHAVE_CACHE + cpf;
+        final String situacaoCpf = cachePort.buscar(chave);
 
         if (situacaoCpf == null) {
             final SituacaoCpfDto situacaoCpfDto = cpfApiClient.consultarSitacaoCpf(cpf);
 
-            cachePort.salvar(cacheKey, situacaoCpfDto.getSituacao(), 1440);
+            cachePort.salvar(chave, situacaoCpfDto.getSituacao(), 300);
             return situacaoCpfDto.getSituacao();
         }
         return situacaoCpf;
