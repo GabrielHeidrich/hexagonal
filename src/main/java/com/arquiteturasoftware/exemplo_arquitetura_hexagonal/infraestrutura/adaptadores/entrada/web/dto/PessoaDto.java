@@ -2,17 +2,22 @@ package com.arquiteturasoftware.exemplo_arquitetura_hexagonal.infraestrutura.ada
 
 public class PessoaDto {
 
+    private int id;
     private String nome;
-
     private int idade;
-
     private float altura;
-
     private String genero;
-
     private String cpf;
-
     private String situacaoCpf;
+    private EnderecoDto endereco;
+
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
 
     public String getNome() {
         return nome;
@@ -20,6 +25,14 @@ public class PessoaDto {
 
     public void setNome(String nome) {
         this.nome = nome;
+    }
+
+    public int getIdade() {
+        return idade;
+    }
+
+    public void setIdade(int idade) {
+        this.idade = idade;
     }
 
     public float getAltura() {
@@ -38,14 +51,6 @@ public class PessoaDto {
         this.genero = genero;
     }
 
-    public int getIdade() {
-        return idade;
-    }
-
-    public void setIdade(int idade) {
-        this.idade = idade;
-    }
-
     public String getCpf() {
         return cpf;
     }
@@ -60,5 +65,13 @@ public class PessoaDto {
 
     public void setSituacaoCpf(String situacaoCpf) {
         this.situacaoCpf = situacaoCpf;
+    }
+
+    public EnderecoDto getEndereco() {
+        return endereco;
+    }
+
+    public void setEndereco(EnderecoDto endereco) {
+        this.endereco = endereco;
     }
 }

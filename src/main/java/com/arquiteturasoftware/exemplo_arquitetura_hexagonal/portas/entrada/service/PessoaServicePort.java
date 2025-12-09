@@ -5,4 +5,6 @@ import com.arquiteturasoftware.exemplo_arquitetura_hexagonal.negocio.model.Pesso
 public interface PessoaServicePort {
 
     PessoaBo cadastrarPessoa(PessoaBo pessoaBo);
+    PessoaBo adicionarEndereco(Integer idPessoa, String cep);
+
 }

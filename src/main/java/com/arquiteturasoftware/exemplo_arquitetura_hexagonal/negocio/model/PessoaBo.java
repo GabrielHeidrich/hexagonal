@@ -15,6 +15,7 @@ public class PessoaBo {
     private String cpf;
 
     private String situacaoCpf;
+    private EnderecoBo endereco;
 
     public void validate() {
         if (nome == null || nome.isEmpty() || nome.length() < 3) {
@@ -84,4 +85,13 @@ public class PessoaBo {
     public void setSituacaoCpf(String situacaoCpf) {
         this.situacaoCpf = situacaoCpf;
     }
+
+    public EnderecoBo getEndereco() {
+        return endereco;
+    }
+
+    public void setEndereco(EnderecoBo endereco) {
+        this.endereco = endereco;
+    }
+
 }

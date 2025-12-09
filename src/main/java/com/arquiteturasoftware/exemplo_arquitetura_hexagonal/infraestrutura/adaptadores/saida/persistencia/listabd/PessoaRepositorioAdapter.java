@@ -1,9 +1,9 @@
 package com.arquiteturasoftware.exemplo_arquitetura_hexagonal.infraestrutura.adaptadores.saida.persistencia.listabd;
 
 import com.arquiteturasoftware.exemplo_arquitetura_hexagonal.infraestrutura.adaptadores.saida.persistencia.listabd.dao.PessoaDao;
-import com.arquiteturasoftware.exemplo_arquitetura_hexagonal.portas.saida.persistencia.listabd.PessoaRepositorioPort;
-import com.arquiteturasoftware.exemplo_arquitetura_hexagonal.portas.saida.persistencia.listabd.mapper.PessoaMapper;
+import com.arquiteturasoftware.exemplo_arquitetura_hexagonal.infraestrutura.adaptadores.saida.persistencia.listabd.mapper.PessoaMapper;
 import com.arquiteturasoftware.exemplo_arquitetura_hexagonal.negocio.model.PessoaBo;
+import com.arquiteturasoftware.exemplo_arquitetura_hexagonal.portas.saida.persistencia.listabd.PessoaRepositorioPort;
 import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
@@ -17,31 +17,45 @@ public class PessoaRepositorioAdapter implements PessoaRepositorioPort {
 
     @Override
     public PessoaBo cadastrarPessoa(PessoaBo pessoaBo) {
-        final PessoaDao pessoaDao = PessoaMapper.toDao(pessoaBo);
+        PessoaDao dao = PessoaMapper.toDao(pessoaBo);
 
-        pessoaDao.setId(pessoaRepositorio.size() + 1);
-        this.pessoaRepositorio.add(pessoaDao);
+        dao.setId(pessoaRepositorio.size() + 1);
 
-        return PessoaMapper.toBo(pessoaDao);
+        pessoaRepositorio.add(dao);
+        return PessoaMapper.toBo(dao);
     }
 
     @Override
     public PessoaBo buscarPeloNome(String nome) {
-        for (PessoaDao dao : this.pessoaRepositorio) {
-            if (Objects.equals(dao.getNome(), nome)) {
-                return PessoaMapper.toBo(dao);
-            }
-        }
-        return null;
+        return pessoaRepositorio.stream()
+                .filter(p -> Objects.equals(p.getNome(), nome))
+                .findFirst()
+                .map(PessoaMapper::toBo)
+                .orElse(null);
     }
 
     @Override
     public PessoaBo buscarPeloCpf(String cpf) {
-        for (PessoaDao dao : this.pessoaRepositorio) {
-            if (Objects.equals(dao.getCpf(), cpf)) {
-                return PessoaMapper.toBo(dao);
-            }
-        }
-        return null;
+        return pessoaRepositorio.stream()
+                .filter(p -> Objects.equals(p.getCpf(), cpf))
+                .findFirst()
+                .map(PessoaMapper::toBo)
+                .orElse(null);
+    }
+
+    @Override
+    public PessoaBo buscarPorId(Integer id) {
+        return pessoaRepositorio.stream()
+                .filter(p -> Objects.equals(p.getId(), id))
+                .findFirst()
+                .map(PessoaMapper::toBo)
+                .orElse(null);
+    }
+
+    @Override
+    public List<PessoaBo> listar() {
+        return pessoaRepositorio.stream()
+                .map(PessoaMapper::toBo)
+                .toList();
     }
 }
